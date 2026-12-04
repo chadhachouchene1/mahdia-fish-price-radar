@@ -1,0 +1,94 @@
+{
+ "features": [
+  "mois",
+  "jour_semaine",
+  "weekend",
+  "ramadan",
+  "vent_max_kmh_veille",
+  "rafales_max_kmh_veille",
+  "pluie_mm_veille",
+  "vent_moy_3j",
+  "vent_max_kmh",
+  "pluie_mm",
+  "temperature_c",
+  "prix_veille",
+  "quantite_veille",
+  "esp_chourou",
+  "esp_sardine",
+  "esp_triglia_blanche"
+ ],
+ "mean": [
+  8.506849,
+  2.894147,
+  0.229141,
+  0.158157,
+  19.166874,
+  38.412329,
+  0.757161,
+  19.149066,
+  19.004483,
+  0.62279,
+  21.105853,
+  3233.997509,
+  4.391681,
+  0.34122,
+  0.32254,
+  0.336239
+ ],
+ "scale": [
+  2.968643,
+  1.7701,
+  0.42028,
+  0.364888,
+  6.004197,
+  10.812182,
+  3.927482,
+  4.553216,
+  5.822508,
+  3.113573,
+  5.786522,
+  1692.810182,
+  3.990771,
+  0.474119,
+  0.467449,
+  0.472422
+ ],
+ "coef": [
+  0.102405,
+  0.397206,
+  -0.404663,
+  -0.079989,
+  0.413983,
+  -0.430555,
+  -0.00402,
+  0.911504,
+  -0.463725,
+  0.106786,
+  0.223459,
+  0.473369,
+  -0.604707,
+  0.197295,
+  0.106547,
+  -0.303429
+ ],
+ "intercept": -0.125812,
+ "seuil_penurie_tonnes": {
+  "chourou": 2.0,
+  "sardine": 2.0,
+  "triglia_blanche": 2.3
+ },
+ "defaults": {
+  "chourou": {
+   "quantite": 2.6,
+   "prix": 2.0
+  },
+  "sardine": {
+   "quantite": 3.6,
+   "prix": 2.0
+  },
+  "triglia_blanche": {
+   "quantite": 3.7,
+   "prix": 5.0
+  }
+ }
+}
