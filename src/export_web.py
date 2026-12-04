@@ -47,6 +47,14 @@ model = {
     "coef": clf.coef_[0].round(6).tolist(),
     "intercept": round(float(clf.intercept_[0]), 6),
     "seuil_penurie_tonnes": seuil.round(2).to_dict(),
+    # Prix observés (DT/kg) les jours de pénurie et les jours normaux, par espèce
+    "prix": {e: {etat: {"med": round(float(g.loc[m, "prix_dt"].median()), 2),
+                        "p25": round(float(g.loc[m, "prix_dt"].quantile(.25)), 2),
+                        "p75": round(float(g.loc[m, "prix_dt"].quantile(.75)), 2),
+                        "n": int(m.sum())}
+                 for etat, m in [("penurie", g.quantite_tonnes <= seuil[e]),
+                                 ("normal", ~(g.quantite_tonnes <= seuil[e]))]}
+             for e, g in df.groupby("espece")},
     "defaults": {e: {"quantite": round(float(g.quantite_tonnes.median()), 1),
                      "prix": round(float(g.prix_dt.median()), 2)}
                  for e, g in df.groupby("espece")},
