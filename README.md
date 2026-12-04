@@ -12,7 +12,18 @@ Mini-projet Data Mining · 3 DNI · 2026
 
 Mahdia fournit environ 12 % de la production halieutique tunisienne. Quand le vent souffle, les bateaux restent au port.
 Ce projet mesure cet effet sur le marché à partir de **données réelles** : les prix et quantités journaliers du marché de gros de **Bir El Kassaa** (ONAGRI), croisés avec la **météo historique du port de Mahdia**.
+Ce que fait le site aujourd'hui
 
+Il répond à la question : « Demain, y aura-t-il peu de poisson au marché de gros de Bir El Kassaa ? » Et donc, indirectement : le prix risque-t-il d'être élevé ?
+
+Le conseil affiché (« bon moment pour acheter » ou « mieux vaut attendre ») s'adresse donc à quelqu'un qui ACHÈTE au marché de gros.
+
+Qui peut l'utiliser ?
+Utilisateur	Sa décision	Comment le site l'aide
+🧑‍🍳 Poissonnier / revendeur (utilisateur principal)	Acheter aujourd'hui ou attendre ? Combien stocker ?	Si une pénurie est annoncée demain → acheter plus aujourd'hui, tant que le prix est encore normal
+🍽️ Restaurant / hôtel	Planifier le menu de la semaine	Si une tempête arrive → choisir une autre espèce ou acheter à l'avance
+⛵ Pêcheur / grossiste	Quand vendre ?	Jour de pénurie → prix plus élevé → bon moment pour vendre son stock
+🏛️ ONAGRI / autorités	Surveiller le marché	Anticiper les flambées de prix (Ramadan + vent fort)
 Nous appliquons **trois familles d'algorithmes de Data Mining** :
 
 | Algorithme | Type | Question |
