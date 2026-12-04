@@ -109,6 +109,20 @@
   table.res td{padding:10px 14px;border-bottom:1px solid #e6eef3;font-size:.93rem}
   table.res tr.best td{background:#eaf7f0;font-weight:700}
 
+  .user{border-inline-start:5px solid var(--wave)}
+  .user.main{border-inline-start-color:var(--coral);background:linear-gradient(135deg,#fff,#fff6f3)}
+  .user .emoji{font-size:2rem}
+  .user .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:700;margin-bottom:6px}
+  .user .dec{font-size:.9rem;margin-top:8px}
+  .user .dec b{color:var(--navy)}
+  .scenario{margin-top:26px;background:var(--navy);color:#e3eef5;border-radius:16px;padding:24px 28px}
+  .scenario h3{color:#fff;margin-bottom:10px}
+  .scenario ol{padding-inline-start:22px}
+  .scenario li{margin-bottom:6px}
+  .price{margin-top:18px;background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+  .price .lbl{font-size:.85rem;opacity:.9}
+  .price .val{font-size:1.6rem;font-weight:800;direction:ltr;unicode-bidi:plaintext}
+  .price .ref{font-size:.78rem;opacity:.85;margin-top:4px}
   ul.limits{padding-inline-start:20px}
   ul.limits li{margin-bottom:8px}
   footer{background:var(--navy);color:#b9cfdc;padding:40px 0;font-size:.9rem}
@@ -122,6 +136,7 @@
     <div class="logo">🐟 Fish-Price <span>Radar</span></div>
     <ul>
       <li><a href="#projet" data-i18n="nav_projet">Projet</a></li>
+      <li><a href="#usages" data-i18n="nav_usages">Utilisateurs</a></li>
       <li><a href="#decouvertes" data-i18n="nav_decouvertes">Découvertes</a></li>
       <li><a href="#profils" data-i18n="nav_profils">Profils</a></li>
       <li><a href="#regles" data-i18n="nav_regles">Règles</a></li>
@@ -167,6 +182,46 @@
       <div class="step"><b data-i18n="p4_t">🧩 K-Means</b><span data-i18n="p4_s">Profils de jours</span></div><div class="arrow">→</div>
       <div class="step"><b data-i18n="p5_t">🔗 Apriori</b><span data-i18n="p5_s">Règles SI → ALORS</span></div><div class="arrow">→</div>
       <div class="step"><b data-i18n="p6_t">🎯 Prédiction</b><span data-i18n="p6_s">Risque de pénurie</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- USAGES -->
+<section id="usages" class="sand">
+  <div class="wrap">
+    <div class="kicker" data-i18n="us_kicker">Utilisateurs</div>
+    <h2 data-i18n="us_titre">À qui sert cet outil ?</h2>
+    <p class="intro" data-i18n="us_intro">L'outil anticipe les jours de <b>pénurie</b> au marché de gros de Bir El Kassaa, et donc les jours où le prix risque de monter. Il aide surtout ceux qui <b>achètent</b> du poisson à décider <b>quand</b> acheter.</p>
+    <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <div class="card user main">
+        <span class="tag" data-i18n="u1_tag">Utilisateur principal</span>
+        <div class="emoji">🧑‍🍳</div><h3 data-i18n="u1_t">Poissonnier / revendeur</h3>
+        <p class="note" data-i18n="u1_q">Acheter aujourd'hui ou attendre ? Combien stocker ?</p>
+        <p class="dec" data-i18n="u1_d"><b>Pénurie annoncée demain</b> → acheter davantage aujourd'hui, tant que le prix est encore normal.</p>
+      </div>
+      <div class="card user">
+        <div class="emoji">🍽️</div><h3 data-i18n="u2_t">Restaurant / hôtel</h3>
+        <p class="note" data-i18n="u2_q">Quel poisson mettre au menu cette semaine ?</p>
+        <p class="dec" data-i18n="u2_d"><b>Tempête prévue</b> → acheter à l'avance ou choisir une autre espèce.</p>
+      </div>
+      <div class="card user">
+        <div class="emoji">⛵</div><h3 data-i18n="u3_t">Pêcheur / grossiste</h3>
+        <p class="note" data-i18n="u3_q">Quand vendre son stock ?</p>
+        <p class="dec" data-i18n="u3_d"><b>Jour de pénurie</b> → prix plus élevé : bon moment pour vendre.</p>
+      </div>
+      <div class="card user">
+        <div class="emoji">🏛️</div><h3 data-i18n="u4_t">ONAGRI / autorités</h3>
+        <p class="note" data-i18n="u4_q">Comment surveiller les prix ?</p>
+        <p class="dec" data-i18n="u4_d"><b>Ramadan + vent fort</b> → anticiper les flambées de prix.</p>
+      </div>
+    </div>
+    <div class="scenario">
+      <h3 data-i18n="sc_t">📖 Exemple : la journée de Sami, poissonnier à Tunis</h3>
+      <ol>
+        <li data-i18n="sc1">Mardi soir, la météo annonce un vent de 45 km/h sur Mahdia pour la nuit.</li>
+        <li data-i18n="sc2">Sami entre la prévision dans le site : <b>risque de pénurie élevé</b> pour le chourou, prix probable autour de 2,4 DT/kg au lieu de 2,0 DT/kg.</li>
+        <li data-i18n="sc3">Mercredi matin, il achète deux jours de stock au prix normal, avant la hausse.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -266,7 +321,14 @@
           <div class="verdict" id="verdict"></div>
           <div class="advice" id="advice"></div>
           <div class="gauge"><div id="gauge" style="width:0"></div></div>
+          <div class="price" id="price" style="display:none">
+            <div class="lbl" data-i18n="px_lbl">Prix probable demain</div>
+            <div class="val" id="px-val">–</div>
+            <div class="ref" id="px-range"></div>
+            <div class="ref" id="px-ref"></div>
+          </div>
         </div>
+        <p class="note" data-i18n="px_note">Estimation du prix : moyenne pondérée par le risque entre les prix habituellement observés pour cette espèce lors des jours de pénurie et lors des jours normaux (données ONAGRI 2013-2015). C'est un ordre de grandeur, pas une prévision exacte.</p>
         <div class="card" style="margin-top:18px">
           <h3 data-i18n="wi_titre">Et si le vent forcissait ?</h3>
           <div class="chart-box" style="height:220px"><canvas id="c-whatif"></canvas></div>
@@ -331,6 +393,20 @@
 <script>
 /* ======================= TRADUCTIONS ======================= */
 const AR = {
+  nav_usages:"المستخدمون",
+  us_kicker:"المستخدمون", us_titre:"لمن هذه الأداة؟",
+  us_intro:"تتوقع الأداة أيام <b>النقص</b> في سوق الجملة ببئر القصعة، أي الأيام التي قد يرتفع فيها السعر. وهي تساعد خاصة من <b>يشترون</b> السمك على اختيار <b>الوقت</b> المناسب للشراء.",
+  u1_tag:"المستخدم الرئيسي", u1_t:"بائع السمك / التاجر", u1_q:"هل أشتري اليوم أم أنتظر؟ وكم أخزّن؟",
+  u1_d:"<b>نقص متوقع غدًا</b> ← شراء كمية أكبر اليوم ما دام السعر عاديًا.",
+  u2_t:"المطعم / النزل", u2_q:"أي سمك نضع في قائمة هذا الأسبوع؟", u2_d:"<b>عاصفة متوقعة</b> ← الشراء مسبقًا أو اختيار صنف آخر.",
+  u3_t:"البحّار / تاجر الجملة", u3_q:"متى أبيع مخزوني؟", u3_d:"<b>يوم نقص</b> ← سعر أعلى: وقت مناسب للبيع.",
+  u4_t:"المرصد الوطني للفلاحة / السلطات", u4_q:"كيف نراقب الأسعار؟", u4_d:"<b>رمضان + رياح قوية</b> ← استباق ارتفاع الأسعار.",
+  sc_t:"📖 مثال: يوم سامي، بائع سمك في تونس",
+  sc1:"مساء الثلاثاء، تعلن النشرة الجوية عن رياح بسرعة 45 كم/س على المهدية خلال الليل.",
+  sc2:"يُدخل سامي التوقعات في الموقع: <b>خطر نقص مرتفع</b> بالنسبة للشورو، والسعر المحتمل حوالي 2.4 دينار/كغ عوض 2.0 دينار/كغ.",
+  sc3:"صباح الأربعاء، يشتري مخزون يومين بالسعر العادي قبل الارتفاع.",
+  px_lbl:"السعر المحتمل غدًا",
+  px_note:"تقدير السعر: متوسط مرجّح بخطر النقص بين الأسعار المعتادة لهذا الصنف في أيام النقص وفي الأيام العادية (بيانات المرصد 2013-2015). هو مجرد رتبة تقريبية وليس تنبؤًا دقيقًا.",
   nav_projet:"المشروع", nav_decouvertes:"الاكتشافات", nav_profils:"الأنماط", nav_regles:"القواعد",
   nav_prediction:"التنبؤ", nav_resultats:"النتائج",
   hero_titre:"هل يمكن لرياح المهدية أن تتنبأ <em>بسعر السمك</em> في تونس؟",
@@ -398,6 +474,7 @@ const JS = {
        wi_y:"risque de pénurie (%)", wi_pt:"valeur choisie", wi_x:"vent max la veille (km/h)",
        avec:"Avec météo", sans:"Sans météo", auc:"AUC moyen", logit:"Régression logistique", rf:"Random Forest",
        erreur:"Impossible de charger data.json / model.json. Ouvrez le site via GitHub Pages ou un serveur local.",
+       px_unit:"DT/kg", px_fourch:"fourchette habituelle", px_ref:(pn, nn) => `jour normal ≈ ${nn} · jour de pénurie ≈ ${pn} DT/kg`,
        tok:{ "espece":"espèce", "vent_veille":"vent la veille", "pluie_veille":"pluie la veille", "saison":"saison",
              "ramadan":"ramadan", "quantite":"quantité", "prix":"prix", "calme":"calme", "modere":"modéré", "fort":"fort",
              "oui":"oui", "non":"non", "faible":"faible", "moyen":"moyen", "eleve":"élevé", "ete":"été", "hiver":"hiver",
@@ -415,6 +492,7 @@ const JS = {
        wi_y:"خطر النقص (%)", wi_pt:"القيمة المختارة", wi_x:"أقصى رياح في اليوم السابق (كم/س)",
        avec:"مع الطقس", sans:"بدون الطقس", auc:"متوسط AUC", logit:"الانحدار اللوجستي", rf:"الغابة العشوائية",
        erreur:"تعذّر تحميل data.json / model.json. افتح الموقع عبر GitHub Pages أو خادم محلي.",
+       px_unit:"دينار/كغ", px_fourch:"المجال المعتاد", px_ref:(pn, nn) => `يوم عادي ≈ ${nn} · يوم نقص ≈ ${pn} دينار/كغ`,
        tok:{ "espece":"الصنف", "vent_veille":"رياح اليوم السابق", "pluie_veille":"أمطار اليوم السابق", "saison":"الفصل",
              "ramadan":"رمضان", "quantite":"الكمية", "prix":"السعر", "calme":"هادئة", "modere":"معتدلة", "fort":"قوية",
              "oui":"نعم", "non":"لا", "faible":"ضعيفة", "moyen":"متوسط", "eleve":"مرتفع", "ete":"الصيف", "hiver":"الشتاء",
@@ -586,6 +664,17 @@ function update(){
   document.getElementById("result").style.background = bg;
   document.getElementById("verdict").textContent = T("v_" + lvl);
   document.getElementById("advice").textContent = T("a_" + lvl);
+
+  // Estimation du prix : mélange pondéré par le risque des prix « pénurie » et « normal »
+  const P = MODEL.prix && MODEL.prix[document.getElementById("espece").value];
+  document.getElementById("price").style.display = P ? "" : "none";
+  if (P) {
+    const mix = k => p * P.penurie[k] + (1 - p) * P.normal[k];
+    const f = v => v.toFixed(2).replace(".", LANG === "fr" ? "," : ".");
+    document.getElementById("px-val").textContent = `≈ ${f(mix("med"))} ${T("px_unit")}`;
+    document.getElementById("px-range").textContent = `${T("px_fourch")} : ${f(mix("p25"))} – ${f(mix("p75"))}`;
+    document.getElementById("px-ref").textContent = T("px_ref")(f(P.penurie.med), f(P.normal.med));
+  }
 
   const w = charts["c-whatif"]; if (!w) return;
   const xs = Array.from({length: 13}, (_, i) => i * 5);            // vent max la veille : 0 → 60 km/h
