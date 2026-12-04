@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,21 +12,26 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  html[lang=ar] body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Arial",sans-serif;line-height:1.8}
   a{color:var(--wave)}
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
   /* NAV */
   nav{position:sticky;top:0;z-index:10;background:rgba(11,37,64,.95);backdrop-filter:blur(6px)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .logo{color:#fff;font-weight:700;letter-spacing:.3px}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  nav .logo{color:#fff;font-weight:700;letter-spacing:.3px;white-space:nowrap}
   nav .logo span{color:var(--coral)}
-  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul{display:flex;gap:20px;list-style:none}
   nav a{color:#cfe3ee;text-decoration:none;font-size:.93rem}
   nav a:hover{color:#fff}
+  .lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:20px;overflow:hidden;flex-shrink:0}
+  .lang button{background:none;border:none;color:#cfe3ee;padding:5px 12px;cursor:pointer;font-size:.85rem;font-family:inherit}
+  .lang button.on{background:var(--coral);color:#fff;font-weight:700}
+  @media(max-width:900px){nav ul{display:none}}
 
   /* HERO */
   header{background:linear-gradient(160deg,var(--navy) 0%,var(--sea) 60%,var(--wave) 100%);color:#fff;padding:90px 0 120px;position:relative;overflow:hidden}
-  header h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.15;max-width:760px}
+  header h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.2;max-width:760px}
   header h1 em{font-style:normal;color:#ffd9cc}
   header p.lead{font-size:1.15rem;max-width:640px;margin-top:18px;color:#d7eaf3}
   .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -39,6 +44,7 @@
   section.alt{background:var(--foam)}
   section.sand{background:var(--sand)}
   .kicker{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;color:var(--coral);font-weight:700}
+  html[lang=ar] .kicker{letter-spacing:0;font-size:.9rem}
   h2{font-size:2rem;color:var(--navy);margin:6px 0 14px}
   .intro{color:var(--muted);max-width:720px;margin-bottom:36px}
 
@@ -58,13 +64,14 @@
   .step b{display:block;color:var(--navy)}
   .step span{font-size:.82rem;color:var(--muted)}
   .arrow{color:var(--wave);font-size:1.6rem}
+  html[dir=rtl] .arrow{transform:scaleX(-1)}
 
   /* CLUSTERS */
   .cluster{border-top:6px solid var(--wave)}
   .cluster .emoji{font-size:2rem}
   .cluster table{width:100%;font-size:.9rem;margin-top:10px;border-collapse:collapse}
   .cluster td{padding:4px 0;border-bottom:1px dashed #dde7ee}
-  .cluster td:last-child{text-align:right;font-weight:600}
+  .cluster td:last-child{text-align:end;font-weight:600;direction:ltr;unicode-bidi:plaintext}
 
   /* RULES */
   .rule{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:0 2px 10px rgba(11,37,64,.05)}
@@ -72,7 +79,8 @@
   .chip{background:var(--foam);color:var(--sea);border-radius:20px;padding:3px 10px;font-size:.82rem;font-weight:600}
   .chip.out{background:#fde5de;color:#b3432a}
   .rule .then{color:var(--muted);font-weight:700}
-  .rule .lift{margin-left:auto;text-align:right;white-space:nowrap}
+  html[dir=rtl] .rule .arr{display:inline-block;transform:scaleX(-1)}
+  .rule .lift{margin-inline-start:auto;text-align:end;white-space:nowrap}
   .rule .lift b{font-size:1.25rem;color:var(--coral)}
   .rule .lift div{font-size:.75rem;color:var(--muted)}
 
@@ -81,7 +89,7 @@
   @media(max-width:860px){.predictor,.g2{grid-template-columns:1fr}}
   form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:4px}
-  input,select{width:100%;padding:9px 11px;border:1px solid #c9d8e2;border-radius:8px;font-size:.95rem}
+  input,select{width:100%;padding:9px 11px;border:1px solid #c9d8e2;border-radius:8px;font-size:.95rem;font-family:inherit}
   input[type=range]{padding:0}
   .range-val{font-weight:700;color:var(--sea)}
   fieldset{border:none;margin-bottom:8px}
@@ -89,7 +97,7 @@
   .check{display:flex;align-items:center;gap:8px}
   .check input{width:auto}
   .result{text-align:center;padding:30px 24px;border-radius:16px;color:#fff;transition:background .3s}
-  .result .pct{font-size:3.6rem;font-weight:800;line-height:1}
+  .result .pct{font-size:3.6rem;font-weight:800;line-height:1;direction:ltr}
   .result .verdict{font-size:1.25rem;font-weight:700;margin-top:10px}
   .result .advice{margin-top:8px;opacity:.92}
   .gauge{height:10px;background:rgba(255,255,255,.3);border-radius:10px;margin-top:18px;overflow:hidden}
@@ -97,11 +105,11 @@
 
   /* TABLE */
   table.res{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-  table.res th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-size:.9rem}
+  table.res th{background:var(--navy);color:#fff;text-align:start;padding:11px 14px;font-size:.9rem}
   table.res td{padding:10px 14px;border-bottom:1px solid #e6eef3;font-size:.93rem}
   table.res tr.best td{background:#eaf7f0;font-weight:700}
 
-  ul.limits{padding-left:20px}
+  ul.limits{padding-inline-start:20px}
   ul.limits li{margin-bottom:8px}
   footer{background:var(--navy);color:#b9cfdc;padding:40px 0;font-size:.9rem}
   footer b{color:#fff}
@@ -113,26 +121,30 @@
   <div class="wrap">
     <div class="logo">🐟 Fish-Price <span>Radar</span></div>
     <ul>
-      <li><a href="#projet">Projet</a></li>
-      <li><a href="#decouvertes">Découvertes</a></li>
-      <li><a href="#profils">Profils</a></li>
-      <li><a href="#regles">Règles</a></li>
-      <li><a href="#prediction">Prédiction</a></li>
-      <li><a href="#resultats">Résultats</a></li>
+      <li><a href="#projet" data-i18n="nav_projet">Projet</a></li>
+      <li><a href="#decouvertes" data-i18n="nav_decouvertes">Découvertes</a></li>
+      <li><a href="#profils" data-i18n="nav_profils">Profils</a></li>
+      <li><a href="#regles" data-i18n="nav_regles">Règles</a></li>
+      <li><a href="#prediction" data-i18n="nav_prediction">Prédiction</a></li>
+      <li><a href="#resultats" data-i18n="nav_resultats">Résultats</a></li>
     </ul>
+    <div class="lang">
+      <button id="btn-fr" onclick="setLang('fr')">FR</button>
+      <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+    </div>
   </div>
 </nav>
 
 <header>
   <div class="wrap">
-    <h1>Le vent à Mahdia peut-il prédire <em>le prix du poisson</em> à Tunis ?</h1>
-    <p class="lead">Un projet de Data Mining sur des données réelles : les prix journaliers du marché de gros de Bir El Kassaa (ONAGRI) croisés avec la météo du port de Mahdia.</p>
+    <h1 data-i18n="hero_titre">Le vent à Mahdia peut-il prédire <em>le prix du poisson</em> à Tunis ?</h1>
+    <p class="lead" data-i18n="hero_lead">Un projet de Data Mining sur des données réelles : les prix journaliers du marché de gros de Bir El Kassaa (ONAGRI) croisés avec la météo du port de Mahdia.</p>
     <div class="badges">
-      <span class="badge">K-Means</span><span class="badge">Apriori</span>
-      <span class="badge">Random Forest</span><span class="badge">Régression logistique</span>
-      <span class="badge" id="b-lignes">… observations</span>
+      <span class="badge" data-i18n="algo_kmeans">K-Means</span><span class="badge" data-i18n="algo_apriori">Apriori</span>
+      <span class="badge" data-i18n="algo_rf">Random Forest</span><span class="badge" data-i18n="algo_logit">Régression logistique</span>
+      <span class="badge" id="b-lignes">…</span>
     </div>
-    <a class="cta" href="#prediction">Essayer le prédicteur →</a>
+    <a class="cta" href="#prediction" data-i18n="hero_cta">Essayer le prédicteur →</a>
   </div>
   <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,45 L1440,90 L0,90 Z"/></svg>
 </header>
@@ -140,21 +152,21 @@
 <!-- PROJET -->
 <section id="projet">
   <div class="wrap">
-    <div class="kicker">Le projet</div>
-    <h2>Du bulletin ONAGRI à la prédiction</h2>
-    <p class="intro">Mahdia représente 12 % de la production halieutique tunisienne. Quand le vent souffle, les bateaux restent au port. Nous avons voulu mesurer cet effet sur le marché, avec trois algorithmes de Data Mining.</p>
+    <div class="kicker" data-i18n="projet_kicker">Le projet</div>
+    <h2 data-i18n="projet_titre">Du bulletin ONAGRI à la prédiction</h2>
+    <p class="intro" data-i18n="projet_intro">Mahdia représente 12 % de la production halieutique tunisienne. Quand le vent souffle, les bateaux restent au port. Nous avons voulu mesurer cet effet sur le marché, avec trois algorithmes de Data Mining.</p>
     <div class="grid g3" style="margin-bottom:40px">
-      <div class="card"><div class="stat" id="s-lignes">–</div><h3>observations journalières</h3><p class="note">Prix et quantités extraits des « Mercuriales Bir El Kassaa » (ONAGRI)</p></div>
-      <div class="card"><div class="stat">3 <small>espèces</small></div><h3>Sardine, chourou, triglia</h3><p class="note">Poisson bleu populaire et poisson « noble »</p></div>
-      <div class="card"><div class="stat">24 <small>variables</small></div><h3>Météo + calendrier</h3><p class="note">Vent, rafales, pluie (Open-Meteo), Ramadan, jour, valeurs de la veille</p></div>
+      <div class="card"><div class="stat" id="s-lignes">–</div><h3 data-i18n="c1_titre">observations journalières</h3><p class="note" data-i18n="c1_note">Prix et quantités extraits des « Mercuriales Bir El Kassaa » (ONAGRI)</p></div>
+      <div class="card"><div class="stat">3 <small data-i18n="c2_unite">espèces</small></div><h3 data-i18n="c2_titre">Sardine, chourou, triglia</h3><p class="note" data-i18n="c2_note">Poisson bleu populaire et poisson « noble »</p></div>
+      <div class="card"><div class="stat">24 <small data-i18n="c3_unite">variables</small></div><h3 data-i18n="c3_titre">Météo + calendrier</h3><p class="note" data-i18n="c3_note">Vent, rafales, pluie (Open-Meteo), Ramadan, jour, valeurs de la veille</p></div>
     </div>
     <div class="pipe">
-      <div class="step"><b>📄 Extraction</b><span>Bulletins ONAGRI → CSV</span></div><div class="arrow">→</div>
-      <div class="step"><b>🌬️ Enrichissement</b><span>Météo Mahdia + calendrier</span></div><div class="arrow">→</div>
-      <div class="step"><b>📊 EDA</b><span>Offre / demande, vent</span></div><div class="arrow">→</div>
-      <div class="step"><b>🧩 K-Means</b><span>Profils de jours</span></div><div class="arrow">→</div>
-      <div class="step"><b>🔗 Apriori</b><span>Règles SI → ALORS</span></div><div class="arrow">→</div>
-      <div class="step"><b>🎯 Prédiction</b><span>Risque de pénurie</span></div>
+      <div class="step"><b data-i18n="p1_t">📄 Extraction</b><span data-i18n="p1_s">Bulletins ONAGRI → CSV</span></div><div class="arrow">→</div>
+      <div class="step"><b data-i18n="p2_t">🌬️ Enrichissement</b><span data-i18n="p2_s">Météo Mahdia + calendrier</span></div><div class="arrow">→</div>
+      <div class="step"><b data-i18n="p3_t">📊 EDA</b><span data-i18n="p3_s">Offre / demande, vent</span></div><div class="arrow">→</div>
+      <div class="step"><b data-i18n="p4_t">🧩 K-Means</b><span data-i18n="p4_s">Profils de jours</span></div><div class="arrow">→</div>
+      <div class="step"><b data-i18n="p5_t">🔗 Apriori</b><span data-i18n="p5_s">Règles SI → ALORS</span></div><div class="arrow">→</div>
+      <div class="step"><b data-i18n="p6_t">🎯 Prédiction</b><span data-i18n="p6_s">Risque de pénurie</span></div>
     </div>
   </div>
 </section>
@@ -162,29 +174,29 @@
 <!-- DECOUVERTES -->
 <section id="decouvertes" class="alt">
   <div class="wrap">
-    <div class="kicker">Analyse exploratoire</div>
-    <h2>Ce que révèlent les données</h2>
-    <p class="intro">Trois constats ressortent de l'exploration : l'effet du vent sur les arrivages, la saisonnalité des prix et l'effet du Ramadan.</p>
+    <div class="kicker" data-i18n="dec_kicker">Analyse exploratoire</div>
+    <h2 data-i18n="dec_titre">Ce que révèlent les données</h2>
+    <p class="intro" data-i18n="dec_intro">Trois constats ressortent de l'exploration : l'effet du vent sur les arrivages, la saisonnalité des prix et l'effet du Ramadan.</p>
     <div class="grid g2">
       <div class="card">
-        <h3>🌬️ Vent fort la veille → l'arrivage s'effondre</h3>
+        <h3 data-i18n="g1_titre">🌬️ Vent fort la veille → l'arrivage s'effondre</h3>
         <div class="chart-box"><canvas id="c-vent"></canvas></div>
-        <p class="note">Quantité médiane arrivée au marché (tonnes) selon le vent maximal de la veille à Mahdia.</p>
+        <p class="note" data-i18n="g1_note">Quantité médiane arrivée au marché (tonnes) selon le vent maximal de la veille à Mahdia.</p>
       </div>
       <div class="card">
-        <h3>📅 Prix moyen selon le mois</h3>
+        <h3 data-i18n="g2_titre">📅 Prix moyen selon le mois</h3>
         <div class="chart-box"><canvas id="c-mois"></canvas></div>
-        <p class="note">Prix de gros moyen (DT/kg). Février → mai : pas de données journalières disponibles.</p>
+        <p class="note" data-i18n="g2_note">Prix de gros moyen (DT/kg). Février → mai : pas de données journalières disponibles.</p>
       </div>
       <div class="card">
-        <h3>🌙 Effet du Ramadan sur le prix</h3>
+        <h3 data-i18n="g3_titre">🌙 Effet du Ramadan sur le prix</h3>
         <div class="chart-box"><canvas id="c-ramadan"></canvas></div>
-        <p class="note">Prix moyen (DT/kg) hors Ramadan et pendant le Ramadan.</p>
+        <p class="note" data-i18n="g3_note">Prix moyen (DT/kg) hors Ramadan et pendant le Ramadan.</p>
       </div>
       <div class="card">
-        <h3>⚖️ Loi de l'offre et de la demande</h3>
+        <h3 data-i18n="g4_titre">⚖️ Loi de l'offre et de la demande</h3>
         <div class="chart-box"><canvas id="c-corr"></canvas></div>
-        <p class="note">Corrélation entre la quantité et le prix : négative pour les trois espèces, plus forte pour la triglia.</p>
+        <p class="note" data-i18n="g4_note">Corrélation entre la quantité et le prix : négative pour les trois espèces, plus forte pour la triglia.</p>
       </div>
     </div>
   </div>
@@ -193,20 +205,20 @@
 <!-- PROFILS -->
 <section id="profils">
   <div class="wrap">
-    <div class="kicker">K-Means · k = 3</div>
-    <h2>Trois profils de jours de marché</h2>
-    <p class="intro">Sans connaître la réponse, K-Means regroupe les journées en trois profils. Le prix et la quantité sont normalisés par espèce (z-score) : une valeur positive veut dire « au-dessus de la normale pour cette espèce ».</p>
+    <div class="kicker" data-i18n="prof_kicker">K-Means · k = 3</div>
+    <h2 data-i18n="prof_titre">Trois profils de jours de marché</h2>
+    <p class="intro" data-i18n="prof_intro">Sans connaître la réponse, K-Means regroupe les journées en trois profils. Le prix et la quantité sont normalisés par espèce (z-score) : une valeur positive veut dire « au-dessus de la normale pour cette espèce ».</p>
     <div class="grid g3" id="clusters"></div>
-    <p class="note" style="margin-top:16px">Score de silhouette ≈ 0,28 : la structure est modérée, les groupes se chevauchent en partie, ce qui est normal pour des données réelles.</p>
+    <p class="note" style="margin-top:16px" data-i18n="prof_note">Score de silhouette ≈ 0,28 : la structure est modérée, les groupes se chevauchent en partie, ce qui est normal pour des données réelles.</p>
   </div>
 </section>
 
 <!-- REGLES -->
 <section id="regles" class="sand">
   <div class="wrap">
-    <div class="kicker">Apriori · règles d'association</div>
-    <h2>SI … ALORS …</h2>
-    <p class="intro">Les règles les plus fortes qui mènent à une <b>pénurie</b> ou à un <b>prix élevé</b>. Le <b>lift</b> indique combien de fois la règle est plus fréquente que le hasard.</p>
+    <div class="kicker" data-i18n="reg_kicker">Apriori · règles d'association</div>
+    <h2 data-i18n="reg_titre">SI … ALORS …</h2>
+    <p class="intro" data-i18n="reg_intro">Les règles les plus fortes qui mènent à une <b>pénurie</b> ou à un <b>prix élevé</b>. Le <b>lift</b> indique combien de fois la règle est plus fréquente que le hasard.</p>
     <div id="rules"></div>
   </div>
 </section>
@@ -214,51 +226,51 @@
 <!-- PREDICTION -->
 <section id="prediction">
   <div class="wrap">
-    <div class="kicker">Modèle · régression logistique</div>
-    <h2>Demain, pénurie au marché ?</h2>
-    <p class="intro">Entrez la météo prévue à Mahdia et la situation de la veille au marché. Le modèle estime la probabilité d'un <b>jour de pénurie</b> (quantité dans le tiers le plus bas pour l'espèce). Le calcul se fait directement dans votre navigateur.</p>
+    <div class="kicker" data-i18n="pred_kicker">Modèle · régression logistique</div>
+    <h2 data-i18n="pred_titre">Demain, pénurie au marché ?</h2>
+    <p class="intro" data-i18n="pred_intro">Entrez la météo prévue à Mahdia et la situation de la veille au marché. Le modèle estime la probabilité d'un <b>jour de pénurie</b> (quantité dans le tiers le plus bas pour l'espèce). Le calcul se fait directement dans votre navigateur.</p>
     <div class="predictor">
       <form id="form" class="card" onsubmit="return false">
         <fieldset>
-          <legend>🐟 Marché</legend>
+          <legend data-i18n="f_marche">🐟 Marché</legend>
           <div class="row">
-            <div><label>Espèce</label><select id="espece"></select></div>
-            <div><label>Date</label><input type="date" id="date"></div>
+            <div><label data-i18n="f_espece">Espèce</label><select id="espece"></select></div>
+            <div><label data-i18n="f_date">Date</label><input type="date" id="date"></div>
           </div>
           <div class="row">
-            <div><label>Quantité de la veille (tonnes)</label><input type="number" id="quantite_veille" step="0.5" min="0"></div>
-            <div><label>Prix de la veille (DT/kg)</label><input type="number" id="prix_veille" step="0.1" min="0"></div>
+            <div><label data-i18n="f_qv">Quantité de la veille (tonnes)</label><input type="number" id="quantite_veille" step="0.5" min="0"></div>
+            <div><label data-i18n="f_pv">Prix de la veille (DT/kg)</label><input type="number" id="prix_veille" step="0.1" min="0"></div>
           </div>
-          <div class="check"><input type="checkbox" id="ramadan"><label for="ramadan" style="margin:0">Période de Ramadan</label></div>
+          <div class="check"><input type="checkbox" id="ramadan"><label for="ramadan" style="margin:0" data-i18n="f_ramadan">Période de Ramadan</label></div>
         </fieldset>
         <fieldset style="margin-top:14px">
-          <legend>🌬️ Météo à Mahdia</legend>
+          <legend data-i18n="f_meteo">🌬️ Météo à Mahdia</legend>
           <div class="row">
-            <div><label>Vent max la veille : <span class="range-val" id="v-vv"></span> km/h</label><input type="range" id="vent_veille" min="0" max="60" value="18"></div>
-            <div><label>Rafales la veille (≈ 2 × vent) : <span class="range-val" id="v-rv"></span> km/h</label><div class="note" style="margin:6px 0 0">calculées automatiquement</div></div>
+            <div><label><span data-i18n="f_vv">Vent max la veille</span> : <span class="range-val" id="v-vv"></span> <span data-i18n="kmh">km/h</span></label><input type="range" id="vent_veille" min="0" max="60" value="18"></div>
+            <div><label><span data-i18n="f_rv">Rafales la veille (≈ 2 × vent)</span> : <span class="range-val" id="v-rv"></span> <span data-i18n="kmh">km/h</span></label><div class="note" style="margin:6px 0 0" data-i18n="f_rv_note">calculées automatiquement</div></div>
           </div>
           <div class="row">
-            <div><label>Vent max du jour : <span class="range-val" id="v-vj"></span> km/h</label><input type="range" id="vent_jour" min="0" max="60" value="18"></div>
-            <div><label>Température : <span class="range-val" id="v-t"></span> °C</label><input type="range" id="temperature" min="5" max="35" value="20"></div>
+            <div><label><span data-i18n="f_vj">Vent max du jour</span> : <span class="range-val" id="v-vj"></span> <span data-i18n="kmh">km/h</span></label><input type="range" id="vent_jour" min="0" max="60" value="18"></div>
+            <div><label><span data-i18n="f_t">Température</span> : <span class="range-val" id="v-t"></span> °C</label><input type="range" id="temperature" min="5" max="35" value="20"></div>
           </div>
           <div class="row">
-            <div><label>Pluie la veille (mm)</label><input type="number" id="pluie_veille" value="0" min="0" step="0.5"></div>
-            <div><label>Pluie du jour (mm)</label><input type="number" id="pluie_jour" value="0" min="0" step="0.5"></div>
+            <div><label data-i18n="f_pluie_v">Pluie la veille (mm)</label><input type="number" id="pluie_veille" value="0" min="0" step="0.5"></div>
+            <div><label data-i18n="f_pluie_j">Pluie du jour (mm)</label><input type="number" id="pluie_jour" value="0" min="0" step="0.5"></div>
           </div>
         </fieldset>
       </form>
       <div>
         <div class="result" id="result">
-          <div>Risque de pénurie</div>
+          <div data-i18n="r_titre">Risque de pénurie</div>
           <div class="pct" id="pct">–</div>
           <div class="verdict" id="verdict"></div>
           <div class="advice" id="advice"></div>
           <div class="gauge"><div id="gauge" style="width:0"></div></div>
         </div>
         <div class="card" style="margin-top:18px">
-          <h3>Et si le vent forcissait ?</h3>
+          <h3 data-i18n="wi_titre">Et si le vent forcissait ?</h3>
           <div class="chart-box" style="height:220px"><canvas id="c-whatif"></canvas></div>
-          <p class="note">Risque de pénurie si le vent (veille et jour) augmentait, les rafales suivant le vent (≈ 2 ×). Les autres valeurs restent fixes.</p>
+          <p class="note" data-i18n="wi_note">Risque de pénurie si le vent (veille et jour) augmentait, les rafales suivant le vent (≈ 2 ×). Les autres valeurs restent fixes.</p>
         </div>
       </div>
     </div>
@@ -268,42 +280,42 @@
 <!-- RESULTATS -->
 <section id="resultats" class="alt">
   <div class="wrap">
-    <div class="kicker">Évaluation</div>
-    <h2>Performances des modèles</h2>
-    <p class="intro">Découpage <b>temporel</b> : entraînement sur le passé, test sur novembre 2014 → janvier 2015. Tâche : détecter un jour de pénurie.</p>
+    <div class="kicker" data-i18n="res_kicker">Évaluation</div>
+    <h2 data-i18n="res_titre">Performances des modèles</h2>
+    <p class="intro" data-i18n="res_intro">Découpage <b>temporel</b> : entraînement sur le passé, test sur novembre 2014 → janvier 2015. Tâche : détecter un jour de pénurie.</p>
     <table class="res">
-      <thead><tr><th>Modèle</th><th>Accuracy</th><th>F1</th><th>AUC</th></tr></thead>
+      <thead><tr><th data-i18n="t_modele">Modèle</th><th>Accuracy</th><th>F1</th><th>AUC</th></tr></thead>
       <tbody>
-        <tr><td>Baseline (pénurie si pénurie la veille)</td><td>0,694</td><td>0,564</td><td>0,663</td></tr>
-        <tr class="best"><td>✅ Régression logistique</td><td>0,713</td><td>0,622</td><td>0,771</td></tr>
-        <tr><td>Random Forest (optimisé par GridSearch)</td><td>0,669</td><td>0,536</td><td>0,710</td></tr>
+        <tr><td data-i18n="t_base">Baseline (pénurie si pénurie la veille)</td><td>0,694</td><td>0,564</td><td>0,663</td></tr>
+        <tr class="best"><td data-i18n="t_logit">✅ Régression logistique</td><td>0,713</td><td>0,622</td><td>0,771</td></tr>
+        <tr><td data-i18n="t_rf">Random Forest (optimisé par GridSearch)</td><td>0,669</td><td>0,536</td><td>0,710</td></tr>
       </tbody>
     </table>
 
     <div class="grid g2" style="margin-top:30px">
       <div class="card">
-        <h3>🌬️ La météo apporte-t-elle de l'information ?</h3>
+        <h3 data-i18n="m_titre">🌬️ La météo apporte-t-elle de l'information ?</h3>
         <div class="chart-box" style="height:250px"><canvas id="c-meteo"></canvas></div>
-        <p class="note">AUC moyen en validation croisée temporelle (5 périodes), avec et sans les variables météo.</p>
+        <p class="note" data-i18n="m_note">AUC moyen en validation croisée temporelle (5 périodes), avec et sans les variables météo.</p>
       </div>
       <div class="card">
-        <h3>📌 À retenir</h3>
+        <h3 data-i18n="ret_titre">📌 À retenir</h3>
         <ul class="limits">
-          <li>La <b>chaîne vent → pénurie → prix</b> apparaît dans l'EDA, K-Means et Apriori.</li>
-          <li>La météo améliore l'AUC de <b>+0,064</b> (régression logistique) et <b>+0,031</b> (Random Forest) : l'effet est <b>réel mais modéré</b>.</li>
-          <li>Avec environ 650 jours d'entraînement, le modèle simple (logistique) <b>généralise mieux</b> que le Random Forest.</li>
-          <li>Prédire le <b>tonnage exact</b> reste difficile (R² ≈ 0,1) : nous avons reformulé la question en <b>détection de pénurie</b>.</li>
+          <li data-i18n="ret1">La <b>chaîne vent → pénurie → prix</b> apparaît dans l'EDA, K-Means et Apriori.</li>
+          <li data-i18n="ret2">La météo améliore l'AUC de <b>+0,064</b> (régression logistique) et <b>+0,031</b> (Random Forest) : l'effet est <b>réel mais modéré</b>.</li>
+          <li data-i18n="ret3">Avec environ 650 jours d'entraînement, le modèle simple (logistique) <b>généralise mieux</b> que le Random Forest.</li>
+          <li data-i18n="ret4">Prédire le <b>tonnage exact</b> reste difficile (R² ≈ 0,1) : nous avons reformulé la question en <b>détection de pénurie</b>.</li>
         </ul>
       </div>
     </div>
 
     <div class="card" style="margin-top:22px">
-      <h3>⚠️ Limites</h3>
+      <h3 data-i18n="lim_titre">⚠️ Limites</h3>
       <ul class="limits">
-        <li>Données journalières disponibles pour 2013 → début 2015 seulement, et pas pour février → mai.</li>
-        <li>Les jours de vent fort sont rares (≈ 2 %) : les règles qui les concernent reposent sur environ 18 observations.</li>
-        <li>Facteurs non observés : arrivages d'autres ports, importations, demande des ménages.</li>
-        <li>Les prix sont ceux du marché de gros de Tunis, et non ceux de la criée de Mahdia.</li>
+        <li data-i18n="lim1">Données journalières disponibles pour 2013 → début 2015 seulement, et pas pour février → mai.</li>
+        <li data-i18n="lim2">Les jours de vent fort sont rares (≈ 2 %) : les règles qui les concernent reposent sur environ 18 observations.</li>
+        <li data-i18n="lim3">Facteurs non observés : arrivages d'autres ports, importations, demande des ménages.</li>
+        <li data-i18n="lim4">Les prix sont ceux du marché de gros de Tunis, et non ceux de la criée de Mahdia.</li>
       </ul>
     </div>
   </div>
@@ -311,54 +323,177 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Mahdia Fish-Price Radar</b> · Mini-projet Data Mining · 3 DNI · 2026</p>
-    <p style="margin-top:6px">Sources : ONAGRI – Mercuriales Bir El Kassaa · Open-Meteo Historical API · Code : <a href="https://github.com/chadhachouchene1/mahdia-fish-price-radar">GitHub</a></p>
+    <p><b>Mahdia Fish-Price Radar</b> · <span data-i18n="foot1">Mini-projet Data Mining · 3 DNI · 2026</span></p>
+    <p style="margin-top:6px"><span data-i18n="foot2">Sources : ONAGRI – Mercuriales Bir El Kassaa · Open-Meteo Historical API · Code :</span> <a href="https://github.com/chadhachouchene1/mahdia-fish-price-radar">GitHub</a></p>
   </div>
 </footer>
 
 <script>
+/* ======================= TRADUCTIONS ======================= */
+const AR = {
+  nav_projet:"المشروع", nav_decouvertes:"الاكتشافات", nav_profils:"الأنماط", nav_regles:"القواعد",
+  nav_prediction:"التنبؤ", nav_resultats:"النتائج",
+  hero_titre:"هل يمكن لرياح المهدية أن تتنبأ <em>بسعر السمك</em> في تونس؟",
+  hero_lead:"مشروع في التنقيب عن البيانات (Data Mining) يعتمد على بيانات حقيقية: الأسعار اليومية في سوق الجملة ببئر القصعة (المرصد الوطني للفلاحة) مقرونة بالأحوال الجوية لميناء المهدية.",
+  algo_kmeans:"K-Means", algo_apriori:"Apriori", algo_rf:"الغابة العشوائية", algo_logit:"الانحدار اللوجستي",
+  hero_cta:"جرّب أداة التنبؤ ←",
+  projet_kicker:"المشروع", projet_titre:"من نشرية المرصد إلى التنبؤ",
+  projet_intro:"تمثل المهدية حوالي 12% من الإنتاج السمكي التونسي. عندما تهب الرياح، تبقى المراكب في الميناء. أردنا قياس هذا الأثر على السوق باستعمال ثلاث خوارزميات للتنقيب عن البيانات.",
+  c1_titre:"ملاحظة يومية", c1_note:"أسعار وكميات مستخرجة من «نشريات سوق بئر القصعة» (المرصد الوطني للفلاحة)",
+  c2_unite:"أصناف", c2_titre:"السردينة، الشورو، التريلية", c2_note:"سمك أزرق شعبي وسمك «رفيع»",
+  c3_unite:"متغيرًا", c3_titre:"الطقس + الرزنامة", c3_note:"الرياح، الهبّات، الأمطار (Open-Meteo)، رمضان، اليوم، قيم اليوم السابق",
+  p1_t:"📄 الاستخراج", p1_s:"نشريات المرصد ← CSV", p2_t:"🌬️ الإثراء", p2_s:"طقس المهدية + الرزنامة",
+  p3_t:"📊 التحليل الاستكشافي", p3_s:"العرض والطلب، الرياح", p4_t:"🧩 K-Means", p4_s:"أنماط الأيام",
+  p5_t:"🔗 Apriori", p5_s:"قواعد إذا ← فإن", p6_t:"🎯 التنبؤ", p6_s:"خطر النقص",
+  dec_kicker:"التحليل الاستكشافي", dec_titre:"ماذا تكشف البيانات؟",
+  dec_intro:"تبرز ثلاث ملاحظات من الاستكشاف: أثر الرياح على كميات التزويد، موسمية الأسعار، وأثر شهر رمضان.",
+  g1_titre:"🌬️ رياح قوية في اليوم السابق ← انهيار التزويد",
+  g1_note:"الكمية الوسيطة الواصلة إلى السوق (بالطن) حسب أقصى سرعة للرياح في اليوم السابق بالمهدية.",
+  g2_titre:"📅 متوسط السعر حسب الشهر", g2_note:"متوسط سعر الجملة (دينار/كغ). من فيفري إلى ماي: لا تتوفر بيانات يومية.",
+  g3_titre:"🌙 أثر رمضان على السعر", g3_note:"متوسط السعر (دينار/كغ) خارج رمضان وخلاله.",
+  g4_titre:"⚖️ قانون العرض والطلب", g4_note:"معامل الارتباط بين الكمية والسعر: سالب للأصناف الثلاثة، وأقوى بالنسبة للتريلية.",
+  prof_kicker:"K-Means · k = 3", prof_titre:"ثلاثة أنماط لأيام السوق",
+  prof_intro:"دون معرفة الإجابة مسبقًا، تجمع خوارزمية K-Means الأيام في ثلاثة أنماط. السعر والكمية مُعيَّران حسب كل صنف (z-score): القيمة الموجبة تعني «أعلى من المعتاد بالنسبة لهذا الصنف».",
+  prof_note:"معامل التماسك (Silhouette) ≈ 0.28: البنية متوسطة والمجموعات متداخلة جزئيًا، وهذا طبيعي في البيانات الحقيقية.",
+  reg_kicker:"Apriori · قواعد الارتباط", reg_titre:"إذا … فإن …",
+  reg_intro:"أقوى القواعد التي تؤدي إلى <b>نقص في التزويد</b> أو إلى <b>سعر مرتفع</b>. يشير <b>معامل الرفع (lift)</b> إلى عدد المرات التي تتكرر فيها القاعدة أكثر من الصدفة.",
+  pred_kicker:"النموذج · الانحدار اللوجستي", pred_titre:"غدًا، هل سيكون هناك نقص في السوق؟",
+  pred_intro:"أدخل الطقس المتوقع في المهدية ووضعية السوق في اليوم السابق. يقدّر النموذج احتمال أن يكون <b>يوم نقص</b> (كمية ضمن الثلث الأدنى بالنسبة للصنف). تتم الحسابات مباشرة في متصفحك.",
+  f_marche:"🐟 السوق", f_espece:"الصنف", f_date:"التاريخ", f_qv:"كمية اليوم السابق (طن)", f_pv:"سعر اليوم السابق (دينار/كغ)",
+  f_ramadan:"فترة رمضان", f_meteo:"🌬️ الطقس في المهدية", f_vv:"أقصى رياح في اليوم السابق",
+  f_rv:"هبّات اليوم السابق (≈ 2 × الرياح)", f_rv_note:"تُحسب آليًا", f_vj:"أقصى رياح في اليوم", f_t:"درجة الحرارة",
+  f_pluie_v:"أمطار اليوم السابق (مم)", f_pluie_j:"أمطار اليوم (مم)", kmh:"كم/س",
+  r_titre:"خطر النقص", wi_titre:"ماذا لو اشتدت الرياح؟",
+  wi_note:"خطر النقص إذا ازدادت الرياح (اليوم السابق واليوم)، مع تبعية الهبّات للرياح (≈ 2 ×). تبقى القيم الأخرى ثابتة.",
+  res_kicker:"التقييم", res_titre:"أداء النماذج",
+  res_intro:"تقسيم <b>زمني</b>: التدريب على الماضي، والاختبار على الفترة من نوفمبر 2014 إلى جانفي 2015. المهمة: اكتشاف يوم نقص.",
+  t_modele:"النموذج", t_base:"النموذج المرجعي (نقص إذا كان نقص في اليوم السابق)", t_logit:"✅ الانحدار اللوجستي",
+  t_rf:"الغابة العشوائية (مُحسَّنة بـ GridSearch)",
+  m_titre:"🌬️ هل يضيف الطقس معلومة مفيدة؟", m_note:"متوسط AUC في التحقق المتقاطع الزمني (5 فترات)، مع متغيرات الطقس وبدونها.",
+  ret_titre:"📌 الخلاصة",
+  ret1:"تظهر <b>السلسلة: رياح ← نقص ← ارتفاع السعر</b> في التحليل الاستكشافي وفي K-Means وApriori.",
+  ret2:"يحسّن الطقس قيمة AUC بـ <b>+0.064</b> (الانحدار اللوجستي) و<b>+0.031</b> (الغابة العشوائية): الأثر <b>حقيقي لكنه معتدل</b>.",
+  ret3:"مع حوالي 650 يومًا للتدريب، <b>يُعمِّم</b> النموذج البسيط (اللوجستي) <b>أفضل</b> من الغابة العشوائية.",
+  ret4:"يبقى التنبؤ <b>بالكمية الدقيقة</b> صعبًا (R² ≈ 0.1): لذلك أعدنا صياغة السؤال إلى <b>اكتشاف النقص</b>.",
+  lim_titre:"⚠️ الحدود",
+  lim1:"البيانات اليومية متوفرة فقط من 2013 إلى بداية 2015، ولا تشمل الفترة من فيفري إلى ماي.",
+  lim2:"أيام الرياح القوية نادرة (≈ 2%): القواعد المتعلقة بها تعتمد على حوالي 18 ملاحظة.",
+  lim3:"عوامل غير ملاحظة: تزويد موانئ أخرى، التوريد، طلب الأسر.",
+  lim4:"الأسعار هي أسعار سوق الجملة بتونس، وليست أسعار سوق السمك بالمهدية.",
+  foot1:"مشروع صغير في التنقيب عن البيانات · 3 DNI · 2026",
+  foot2:"المصادر: المرصد الوطني للفلاحة – نشريات سوق بئر القصعة · Open-Meteo · الشيفرة:"
+};
+// Textes utilisés par le JavaScript (graphiques, verdicts, profils, règles)
+const JS = {
+  fr:{ obs:"observations", tonnes:"tonnes", dtkg:"DT / kg", vent_cl:["Calme (<20 km/h)","Modéré (20–35)","Fort (>35)"],
+       mois:["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"],
+       hors_ram:"Hors Ramadan", ram:"Ramadan", corr:"corrélation quantité ↔ prix",
+       esp:{chourou:"Chourou", sardine:"Sardine", triglia_blanche:"Triglia blanche"},
+       cl_pluie:"Jour de forte pluie", cl_vent:"Jour venteux / pénurie", cl_calme:"Jour calme / abondance",
+       jours:"jours", prix_z:"Prix (z)", qte_z:"Quantité (z)", vent_v:"Vent la veille", raf_v:"Rafales la veille",
+       pluie_v:"Pluie la veille", kmh:"km/h", mm:"mm", si:"SI", conf:"confiance", supp:"support",
+       v_haut:"⚠️ Pénurie probable", a_haut:"Arrivage faible attendu : le prix risque d'être élevé. Mieux vaut attendre.",
+       v_moy:"🤔 Situation incertaine", a_moy:"Le marché peut basculer dans un sens comme dans l'autre.",
+       v_bas:"✅ Bon moment pour acheter", a_bas:"Arrivage normal attendu : le prix devrait rester raisonnable.",
+       wi_y:"risque de pénurie (%)", wi_pt:"valeur choisie", wi_x:"vent max la veille (km/h)",
+       avec:"Avec météo", sans:"Sans météo", auc:"AUC moyen", logit:"Régression logistique", rf:"Random Forest",
+       erreur:"Impossible de charger data.json / model.json. Ouvrez le site via GitHub Pages ou un serveur local.",
+       tok:{ "espece":"espèce", "vent_veille":"vent la veille", "pluie_veille":"pluie la veille", "saison":"saison",
+             "ramadan":"ramadan", "quantite":"quantité", "prix":"prix", "calme":"calme", "modere":"modéré", "fort":"fort",
+             "oui":"oui", "non":"non", "faible":"faible", "moyen":"moyen", "eleve":"élevé", "ete":"été", "hiver":"hiver",
+             "automne":"automne", "printemps":"printemps", "chourou":"chourou", "sardine":"sardine", "triglia_blanche":"triglia blanche"} },
+  ar:{ obs:"ملاحظة", tonnes:"طن", dtkg:"دينار / كغ", vent_cl:["هادئة (<20 كم/س)","معتدلة (20–35)","قوية (>35)"],
+       mois:["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+       hors_ram:"خارج رمضان", ram:"رمضان", corr:"الارتباط بين الكمية والسعر",
+       esp:{chourou:"شورو", sardine:"سردينة", triglia_blanche:"تريلية بيضاء"},
+       cl_pluie:"يوم أمطار غزيرة", cl_vent:"يوم رياح / نقص", cl_calme:"يوم هادئ / وفرة",
+       jours:"يومًا", prix_z:"السعر (z)", qte_z:"الكمية (z)", vent_v:"رياح اليوم السابق", raf_v:"هبّات اليوم السابق",
+       pluie_v:"أمطار اليوم السابق", kmh:"كم/س", mm:"مم", si:"إذا", conf:"الثقة", supp:"الدعم",
+       v_haut:"⚠️ نقص محتمل", a_haut:"يُتوقع تزويد ضعيف: قد يكون السعر مرتفعًا. من الأفضل الانتظار.",
+       v_moy:"🤔 وضعية غير مؤكدة", a_moy:"قد يتجه السوق في أي اتجاه.",
+       v_bas:"✅ وقت مناسب للشراء", a_bas:"يُتوقع تزويد عادي: يُفترض أن يبقى السعر معقولًا.",
+       wi_y:"خطر النقص (%)", wi_pt:"القيمة المختارة", wi_x:"أقصى رياح في اليوم السابق (كم/س)",
+       avec:"مع الطقس", sans:"بدون الطقس", auc:"متوسط AUC", logit:"الانحدار اللوجستي", rf:"الغابة العشوائية",
+       erreur:"تعذّر تحميل data.json / model.json. افتح الموقع عبر GitHub Pages أو خادم محلي.",
+       tok:{ "espece":"الصنف", "vent_veille":"رياح اليوم السابق", "pluie_veille":"أمطار اليوم السابق", "saison":"الفصل",
+             "ramadan":"رمضان", "quantite":"الكمية", "prix":"السعر", "calme":"هادئة", "modere":"معتدلة", "fort":"قوية",
+             "oui":"نعم", "non":"لا", "faible":"ضعيفة", "moyen":"متوسط", "eleve":"مرتفع", "ete":"الصيف", "hiver":"الشتاء",
+             "automne":"الخريف", "printemps":"الربيع", "chourou":"شورو", "sardine":"سردينة", "triglia_blanche":"تريلية بيضاء"} }
+};
+
+let LANG = "fr";
+try { LANG = localStorage.getItem("lang") || "fr"; } catch(e) {}
+const T = k => JS[LANG][k];
+const FR = {};   // textes français d'origine, mémorisés au chargement
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (!(k in FR)) FR[k] = el.innerHTML;
+    el.innerHTML = (LANG === "ar" && AR[k]) ? AR[k] : FR[k];
+  });
+  document.getElementById("btn-fr").classList.toggle("on", LANG === "fr");
+  document.getElementById("btn-ar").classList.toggle("on", LANG === "ar");
+}
+function setLang(l){
+  if (l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem("lang", l); } catch(e) {}
+  applyLang();
+  if (DATA) render();          // redessine graphiques, profils, règles, prédicteur
+}
+applyLang();
+
+/* ======================= DONNÉES & GRAPHIQUES ======================= */
 const COL = {chourou:"#1f8fb3", sardine:"#e8684a", triglia_blanche:"#2e9e6a"};
-const NOM = {chourou:"Chourou", sardine:"Sardine", triglia_blanche:"Triglia blanche"};
-const MOIS = ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
-const fmt = s => s.replace("_veille","").replace(/=/g," = ").replace("modere","modéré").replace("eleve","élevé")
-                  .replace("ete","été").replace("triglia_blanche","triglia blanche");
-Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+const RATIO = 2;   // rafales ≈ 2 × vent max (rapport observé dans les données de Mahdia)
+Chart.defaults.font.family = '"Segoe UI",Tahoma,system-ui,sans-serif';
+let DATA = null, MODEL = null, charts = {};
 
 Promise.all([fetch("data.json").then(r => r.json()), fetch("model.json").then(r => r.json())])
-  .then(([D, M]) => { drawData(D); setupPredictor(M); })
+  .then(([D, M]) => { DATA = D; MODEL = M; initForm(); render(); })
   .catch(e => { document.querySelector(".intro").insertAdjacentHTML("afterend",
-     `<p style="color:#b3432a">Impossible de charger data.json / model.json (${e}). Ouvrez le site via GitHub Pages ou un serveur local.</p>`); });
+     `<p style="color:#b3432a">${T("erreur")} (${e})</p>`); });
 
-function drawData(D){
+function mk(id, cfg){ if (charts[id]) charts[id].destroy(); charts[id] = new Chart(id, cfg); return charts[id]; }
+const rtl = () => LANG === "ar";
+const espNom = e => T("esp")[e] || e;
+const tok = s => { const [k, v] = s.split("="); const t = T("tok"); return `${t[k] || k} = ${t[v] || v}`; };
+
+function render(){
+  const D = DATA;
   document.getElementById("s-lignes").textContent = D.n_lignes;
-  document.getElementById("b-lignes").textContent = D.n_lignes + " observations";
+  document.getElementById("b-lignes").textContent = D.n_lignes + " " + T("obs");
+  const legend = {labels:{font:{size:12}}, rtl: rtl()};
 
   const classes = ["calme","modere","fort"];
-  new Chart("c-vent", {type:"bar", data:{labels:["Calme (<20 km/h)","Modéré (20–35)","Fort (>35)"],
-    datasets: D.especes.map(e => ({label:NOM[e], backgroundColor:COL[e], data: classes.map(c => D.vent[e].quantite[c])}))},
-    options:{maintainAspectRatio:false, scales:{y:{title:{display:true,text:"tonnes"}}}}});
+  mk("c-vent", {type:"bar", data:{labels:T("vent_cl"),
+    datasets: D.especes.map(e => ({label:espNom(e), backgroundColor:COL[e], data: classes.map(c => D.vent[e].quantite[c])}))},
+    options:{maintainAspectRatio:false, plugins:{legend}, scales:{x:{reverse:rtl()}, y:{position:rtl()?"right":"left", title:{display:true,text:T("tonnes")}}}}});
 
-  new Chart("c-mois", {type:"line", data:{labels: MOIS,
-    datasets: D.especes.map(e => ({label:NOM[e], borderColor:COL[e], backgroundColor:COL[e], spanGaps:false, tension:.3,
-      data: MOIS.map((_, i) => D.prix_mois[e][i+1] ?? null)}))},
-    options:{maintainAspectRatio:false, scales:{y:{title:{display:true,text:"DT / kg"}}}}});
+  mk("c-mois", {type:"line", data:{labels: T("mois"),
+    datasets: D.especes.map(e => ({label:espNom(e), borderColor:COL[e], backgroundColor:COL[e], spanGaps:false, tension:.3,
+      data: T("mois").map((_, i) => D.prix_mois[e][i+1] ?? null)}))},
+    options:{maintainAspectRatio:false, plugins:{legend}, scales:{x:{reverse:rtl()}, y:{position:rtl()?"right":"left", title:{display:true,text:T("dtkg")}}}}});
 
-  new Chart("c-ramadan", {type:"bar", data:{labels: D.especes.map(e => NOM[e]),
-    datasets:[{label:"Hors Ramadan", backgroundColor:"#9fc6d8", data: D.especes.map(e => D.ramadan[e]["0"])},
-              {label:"Ramadan", backgroundColor:"#13557a", data: D.especes.map(e => D.ramadan[e]["1"])}]},
-    options:{maintainAspectRatio:false, scales:{y:{title:{display:true,text:"DT / kg"}}}}});
+  mk("c-ramadan", {type:"bar", data:{labels: D.especes.map(espNom),
+    datasets:[{label:T("hors_ram"), backgroundColor:"#9fc6d8", data: D.especes.map(e => D.ramadan[e]["0"])},
+              {label:T("ram"), backgroundColor:"#13557a", data: D.especes.map(e => D.ramadan[e]["1"])}]},
+    options:{maintainAspectRatio:false, plugins:{legend}, scales:{x:{reverse:rtl()}, y:{position:rtl()?"right":"left", title:{display:true,text:T("dtkg")}}}}});
 
-  new Chart("c-corr", {type:"bar", data:{labels: D.especes.map(e => NOM[e]),
-    datasets:[{label:"corrélation quantité ↔ prix", backgroundColor: D.especes.map(e => COL[e]),
-               data: D.especes.map(e => D.correlation[e])}]},
-    options:{indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{min:-1,max:0}}}});
+  mk("c-corr", {type:"bar", data:{labels: D.especes.map(espNom),
+    datasets:[{label:T("corr"), backgroundColor: D.especes.map(e => COL[e]), data: D.especes.map(e => D.correlation[e])}]},
+    options:{indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}},
+             scales:{x:{min:-1,max:0,reverse:rtl()}, y:{position:rtl()?"right":"left"}}}});
 
-  // Clusters : nommés automatiquement d'après leur profil
+  // Profils K-Means, nommés d'après leur profil
   const cl = D.clusters.map(c => {
     let nom, emoji, couleur;
-    if (c.pluie > 10)                       { nom="Jour de forte pluie"; emoji="🌧️"; couleur="#6b7f99"; }
-    else if (c.quantite_z < 0 && c.prix_z > 0) { nom="Jour venteux / pénurie"; emoji="🌬️"; couleur="#e8684a"; }
-    else                                     { nom="Jour calme / abondance"; emoji="🌤️"; couleur="#2e9e6a"; }
+    if (c.pluie > 10)                          { nom=T("cl_pluie"); emoji="🌧️"; couleur="#6b7f99"; }
+    else if (c.quantite_z < 0 && c.prix_z > 0) { nom=T("cl_vent");  emoji="🌬️"; couleur="#e8684a"; }
+    else                                        { nom=T("cl_calme"); emoji="🌤️"; couleur="#2e9e6a"; }
     return {...c, nom, emoji, couleur};
   }).sort((a, b) => b.nb - a.nb);
   const total = cl.reduce((s, c) => s + c.nb, 0);
@@ -366,97 +501,99 @@ function drawData(D){
   document.getElementById("clusters").innerHTML = cl.map(c => `
     <div class="card cluster" style="border-top-color:${c.couleur}">
       <div class="emoji">${c.emoji}</div><h3>${c.nom}</h3>
-      <div class="note">${c.nb} jours · ${Math.round(100 * c.nb / total)} %</div>
+      <div class="note">${c.nb} ${T("jours")} · ${Math.round(100 * c.nb / total)} %</div>
       <table>
-        <tr><td>Prix (z)</td><td>${sign(c.prix_z)}</td></tr>
-        <tr><td>Quantité (z)</td><td>${sign(c.quantite_z)}</td></tr>
-        <tr><td>Vent la veille</td><td>${c.vent} km/h</td></tr>
-        <tr><td>Rafales la veille</td><td>${c.rafales} km/h</td></tr>
-        <tr><td>Pluie la veille</td><td>${c.pluie} mm</td></tr>
+        <tr><td>${T("prix_z")}</td><td>${sign(c.prix_z)}</td></tr>
+        <tr><td>${T("qte_z")}</td><td>${sign(c.quantite_z)}</td></tr>
+        <tr><td>${T("vent_v")}</td><td>${c.vent} ${T("kmh")}</td></tr>
+        <tr><td>${T("raf_v")}</td><td>${c.rafales} ${T("kmh")}</td></tr>
+        <tr><td>${T("pluie_v")}</td><td>${c.pluie} ${T("mm")}</td></tr>
       </table>
     </div>`).join("");
 
+  // Règles Apriori
   document.getElementById("rules").innerHTML = D.regles.map(r => `
     <div class="rule">
-      <span class="then">SI</span><div class="chips">${r.si.map(x => `<span class="chip">${fmt(x)}</span>`).join("")}</div>
-      <span class="then">→</span><div class="chips">${r.alors.map(x => `<span class="chip out">${fmt(x)}</span>`).join("")}</div>
-      <div class="lift"><b>× ${r.lift}</b><div>confiance ${Math.round(r.confiance * 100)} % · support ${(r.support * 100).toFixed(1)} %</div></div>
+      <span class="then">${T("si")}</span><div class="chips">${r.si.map(x => `<span class="chip">${tok(x)}</span>`).join("")}</div>
+      <span class="then arr">→</span><div class="chips">${r.alors.map(x => `<span class="chip out">${tok(x)}</span>`).join("")}</div>
+      <div class="lift"><b>× ${r.lift}</b><div>${T("conf")} ${Math.round(r.confiance * 100)} % · ${T("supp")} ${(r.support * 100).toFixed(1)} %</div></div>
     </div>`).join("");
 
-  new Chart("c-meteo", {type:"bar", data:{labels:["Régression logistique","Random Forest"],
-    datasets:[{label:"Avec météo", backgroundColor:"#13557a", data:[0.697, 0.685]},
-              {label:"Sans météo", backgroundColor:"#b9cfdc", data:[0.633, 0.654]}]},
-    options:{maintainAspectRatio:false, scales:{y:{min:0.5, max:0.75, title:{display:true,text:"AUC moyen"}}}}});
+  mk("c-meteo", {type:"bar", data:{labels:[T("logit"), T("rf")],
+    datasets:[{label:T("avec"), backgroundColor:"#13557a", data:[0.697, 0.685]},
+              {label:T("sans"), backgroundColor:"#b9cfdc", data:[0.633, 0.654]}]},
+    options:{maintainAspectRatio:false, plugins:{legend}, scales:{x:{reverse:rtl()},
+             y:{position:rtl()?"right":"left", min:0.5, max:0.75, title:{display:true,text:T("auc")}}}}});
+
+  // Prédicteur : libellés des espèces + graphique « Et si »
+  const sel = document.getElementById("espece"), cur = sel.value;
+  sel.innerHTML = Object.keys(MODEL.defaults).map(e => `<option value="${e}">${espNom(e)}</option>`).join("");
+  if (cur) sel.value = cur;
+  mk("c-whatif", {type:"line", data:{labels:[], datasets:[{label:T("wi_y"),
+    borderColor:"#e8684a", backgroundColor:"rgba(232,104,74,.15)", fill:true, tension:.3, pointRadius:0, data:[]},
+    {label:T("wi_pt"), borderColor:"#0b2540", backgroundColor:"#0b2540", pointRadius:6, showLine:false, data:[]}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{x:{reverse:rtl(), title:{display:true,text:T("wi_x")}}, y:{position:rtl()?"right":"left", min:0,max:100,title:{display:true,text:"%"}}}}});
+  update();
 }
 
-/* ---------- Prédicteur : régression logistique exportée en JSON ---------- */
-let whatIf;
-const RATIO = 2;   // rafales ≈ 2 × vent max (rapport observé dans les données de Mahdia)
-const withWind = (x, vv, vj) => ({...x, vent_max_kmh_veille: vv, rafales_max_kmh_veille: RATIO * vv,
-                                   vent_max_kmh: vj, vent_moy_3j: (2 * vv + vj) / 3});
-function setupPredictor(M){
-  const sel = document.getElementById("espece");
-  sel.innerHTML = Object.keys(M.defaults).map(e => `<option value="${e}">${NOM[e] || e}</option>`).join("");
+/* ======================= PRÉDICTEUR (régression logistique en JSON) ======================= */
+function initForm(){
+  const M = MODEL, sel = document.getElementById("espece");
+  sel.innerHTML = Object.keys(M.defaults).map(e => `<option value="${e}">${e}</option>`).join("");
   document.getElementById("date").valueAsDate = new Date();
   const fill = () => { const d = M.defaults[sel.value];
     document.getElementById("quantite_veille").value = d.quantite;
     document.getElementById("prix_veille").value = d.prix; };
   sel.addEventListener("change", () => { fill(); update(); });
   fill();
-
-  whatIf = new Chart("c-whatif", {type:"line", data:{labels:[], datasets:[{label:"risque de pénurie (%)",
-    borderColor:"#e8684a", backgroundColor:"rgba(232,104,74,.15)", fill:true, tension:.3, pointRadius:0, data:[]},
-    {label:"valeur choisie", borderColor:"#0b2540", backgroundColor:"#0b2540", pointRadius:6, showLine:false, data:[]}]},
-    options:{maintainAspectRatio:false, plugins:{legend:{display:false}},
-      scales:{x:{title:{display:true,text:"vent max la veille (km/h)"}}, y:{min:0,max:100,title:{display:true,text:"%"}}}}});
-
   document.querySelectorAll("#form input, #form select").forEach(el => el.addEventListener("input", update));
-  update();
+}
+const withWind = (x, vv, vj) => ({...x, vent_max_kmh_veille: vv, rafales_max_kmh_veille: RATIO * vv,
+                                   vent_max_kmh: vj, vent_moy_3j: (2 * vv + vj) / 3});
+function inputs(){
+  const M = MODEL, sel = document.getElementById("espece");
+  const v = id => parseFloat(document.getElementById(id).value) || 0;
+  const date = new Date(document.getElementById("date").value || Date.now());
+  const jour = (date.getDay() + 6) % 7;                 // 0 = lundi (comme pandas)
+  let x = {
+    mois: date.getMonth() + 1, jour_semaine: jour, weekend: jour >= 5 ? 1 : 0,
+    ramadan: document.getElementById("ramadan").checked ? 1 : 0,
+    pluie_mm_veille: v("pluie_veille"), pluie_mm: v("pluie_jour"), temperature_c: v("temperature"),
+    prix_veille: v("prix_veille") * 1000, quantite_veille: v("quantite_veille"),
+  };
+  x = withWind(x, v("vent_veille"), v("vent_jour"));
+  Object.keys(M.defaults).forEach(e => x["esp_" + e] = (sel.value === e) ? 1 : 0);
+  return x;
+}
+function proba(x){
+  const M = MODEL; let z = M.intercept;
+  M.features.forEach((f, i) => z += M.coef[i] * ((x[f] ?? 0) - M.mean[i]) / M.scale[i]);
+  return 1 / (1 + Math.exp(-z));
+}
+function update(){
+  if (!MODEL) return;
+  [["vent_veille","v-vv"],["vent_jour","v-vj"],["temperature","v-t"]]
+    .forEach(([i, o]) => document.getElementById(o).textContent = document.getElementById(i).value);
+  document.getElementById("v-rv").textContent = Math.round(RATIO * document.getElementById("vent_veille").value);
+  const x = inputs(), p = proba(x), pct = Math.round(p * 100);
+  document.getElementById("pct").textContent = pct + " %";
+  document.getElementById("gauge").style.width = pct + "%";
+  let lvl, bg;
+  if (p >= 0.6)      { lvl="haut"; bg="linear-gradient(135deg,#c0462c,#e8684a)"; }
+  else if (p >= 0.4) { lvl="moy";  bg="linear-gradient(135deg,#b86a1c,#d9822b)"; }
+  else               { lvl="bas";  bg="linear-gradient(135deg,#1f7a52,#2e9e6a)"; }
+  document.getElementById("result").style.background = bg;
+  document.getElementById("verdict").textContent = T("v_" + lvl);
+  document.getElementById("advice").textContent = T("a_" + lvl);
 
-  function inputs(){
-    const v = id => parseFloat(document.getElementById(id).value) || 0;
-    const date = new Date(document.getElementById("date").value || Date.now());
-    const jsDay = date.getDay();                        // 0 = dimanche
-    const jour = (jsDay + 6) % 7;                         // 0 = lundi (comme pandas)
-    const x = {
-      mois: date.getMonth() + 1, jour_semaine: jour, weekend: jour >= 5 ? 1 : 0,
-      ramadan: document.getElementById("ramadan").checked ? 1 : 0,
-      vent_max_kmh_veille: v("vent_veille"), rafales_max_kmh_veille: RATIO * v("vent_veille"),
-      pluie_mm_veille: v("pluie_veille"), vent_max_kmh: v("vent_jour"), pluie_mm: v("pluie_jour"),
-      temperature_c: v("temperature"), prix_veille: v("prix_veille") * 1000, quantite_veille: v("quantite_veille"),
-    };
-    x.vent_moy_3j = (2 * x.vent_max_kmh_veille + x.vent_max_kmh) / 3;   // approximation
-    Object.keys(M.defaults).forEach(e => x["esp_" + e] = (sel.value === e) ? 1 : 0);
-    return x;
-  }
-  function proba(x){
-    let z = M.intercept;
-    M.features.forEach((f, i) => z += M.coef[i] * ((x[f] ?? 0) - M.mean[i]) / M.scale[i]);
-    return 1 / (1 + Math.exp(-z));
-  }
-  function update(){
-    [["vent_veille","v-vv"],["vent_jour","v-vj"],["temperature","v-t"]]
-      .forEach(([i, o]) => document.getElementById(o).textContent = document.getElementById(i).value);
-    document.getElementById("v-rv").textContent = Math.round(RATIO * document.getElementById("vent_veille").value);
-    const x = inputs(), p = proba(x), pct = Math.round(p * 100);
-    document.getElementById("pct").textContent = pct + " %";
-    document.getElementById("gauge").style.width = pct + "%";
-    const box = document.getElementById("result");
-    let verdict, advice, bg;
-    if (p >= 0.6)      { verdict="⚠️ Pénurie probable"; advice="Arrivage faible attendu : le prix risque d'être élevé. Mieux vaut attendre."; bg="linear-gradient(135deg,#c0462c,#e8684a)"; }
-    else if (p >= 0.4) { verdict="🤔 Situation incertaine"; advice="Le marché peut basculer dans un sens comme dans l'autre."; bg="linear-gradient(135deg,#b86a1c,#d9822b)"; }
-    else               { verdict="✅ Bon moment pour acheter"; advice="Arrivage normal attendu : le prix devrait rester raisonnable."; bg="linear-gradient(135deg,#1f7a52,#2e9e6a)"; }
-    box.style.background = bg;
-    document.getElementById("verdict").textContent = verdict;
-    document.getElementById("advice").textContent = advice;
-
-    const xs = Array.from({length: 13}, (_, i) => i * 5);          // vent max la veille : 0 → 60 km/h
-    const ecart = x.vent_max_kmh - x.vent_max_kmh_veille;          // garde l'écart jour / veille choisi
-    whatIf.data.labels = xs;
-    whatIf.data.datasets[0].data = xs.map(vv => Math.round(100 * proba(withWind(x, vv, Math.max(0, vv + ecart)))));
-    whatIf.data.datasets[1].data = xs.map(vv => Math.abs(vv - x.vent_max_kmh_veille) < 2.5 ? pct : null);
-    whatIf.update("none");
-  }
+  const w = charts["c-whatif"]; if (!w) return;
+  const xs = Array.from({length: 13}, (_, i) => i * 5);            // vent max la veille : 0 → 60 km/h
+  const ecart = x.vent_max_kmh - x.vent_max_kmh_veille;            // garde l'écart jour / veille choisi
+  w.data.labels = xs;
+  w.data.datasets[0].data = xs.map(vv => Math.round(100 * proba(withWind(x, vv, Math.max(0, vv + ecart)))));
+  w.data.datasets[1].data = xs.map(vv => Math.abs(vv - x.vent_max_kmh_veille) < 2.5 ? pct : null);
+  w.update("none");
 }
 </script>
 </body>
