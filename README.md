@@ -24,7 +24,9 @@ Utilisateur	Sa décision	Comment le site l'aide
 🍽️ Restaurant / hôtel	Planifier le menu de la semaine	Si une tempête arrive → choisir une autre espèce ou acheter à l'avance
 ⛵ Pêcheur / grossiste	Quand vendre ?	Jour de pénurie → prix plus élevé → bon moment pour vendre son stock
 🏛️ ONAGRI / autorités	Surveiller le marché	Anticiper les flambées de prix (Ramadan + vent fort)
-Nous appliquons **trois familles d'algorithmes de Data Mining** :
+Nous appliquons
+
+**trois familles d'algorithmes de Data Mining** :
 
 | Algorithme | Type | Question |
 |---|---|---|
